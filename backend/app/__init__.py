@@ -1,0 +1,1 @@
+"""SmartPage backend package."""

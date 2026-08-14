@@ -1,0 +1,13 @@
+{
+  "name": "smartpage",
+  "private": true,
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "test:frontend": "npm --prefix frontend test",
+    "test:e2e": "playwright test",
+    "install:frontend": "npm --prefix frontend install"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

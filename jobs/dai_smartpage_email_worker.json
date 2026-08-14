@@ -1,0 +1,82 @@
+{
+  "name": "dai_smartpage_email_worker",
+  "format": "MULTI_TASK",
+  "max_concurrent_runs": 4,
+  "queue": {
+    "enabled": true
+  },
+  "schedule": {
+    "quartz_cron_expression": "0 * * * * ?",
+    "timezone_id": "Europe/Amsterdam",
+    "pause_status": "UNPAUSED"
+  },
+  "email_notifications": {
+    "no_alert_for_skipped_runs": true,
+    "on_failure": [
+      "REPLACE_WITH_ALERT_EMAIL"
+    ]
+  },
+  "notification_settings": {
+    "no_alert_for_canceled_runs": true,
+    "no_alert_for_skipped_runs": true
+  },
+  "timeout_seconds": 0,
+  "tasks": [
+    {
+      "task_key": "email_worker_1",
+      "existing_cluster_id": "REPLACE_WITH_CLUSTER_ID",
+      "notebook_task": {
+        "notebook_path": "REPLACE_WITH_NOTEBOOK_PATH",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "limit": "50",
+          "worker_count": "4",
+          "worker_slot": "0"
+        }
+      },
+      "timeout_seconds": 0
+    },
+    {
+      "task_key": "email_worker_2",
+      "existing_cluster_id": "REPLACE_WITH_CLUSTER_ID",
+      "notebook_task": {
+        "notebook_path": "REPLACE_WITH_NOTEBOOK_PATH",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "limit": "50",
+          "worker_count": "4",
+          "worker_slot": "1"
+        }
+      },
+      "timeout_seconds": 0
+    },
+    {
+      "task_key": "email_worker_3",
+      "existing_cluster_id": "REPLACE_WITH_CLUSTER_ID",
+      "notebook_task": {
+        "notebook_path": "REPLACE_WITH_NOTEBOOK_PATH",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "limit": "50",
+          "worker_count": "4",
+          "worker_slot": "2"
+        }
+      },
+      "timeout_seconds": 0
+    },
+    {
+      "task_key": "email_worker_4",
+      "existing_cluster_id": "REPLACE_WITH_CLUSTER_ID",
+      "notebook_task": {
+        "notebook_path": "REPLACE_WITH_NOTEBOOK_PATH",
+        "source": "WORKSPACE",
+        "base_parameters": {
+          "limit": "50",
+          "worker_count": "4",
+          "worker_slot": "3"
+        }
+      },
+      "timeout_seconds": 0
+    }
+  ]
+}

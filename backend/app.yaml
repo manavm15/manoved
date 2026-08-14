@@ -1,0 +1,80 @@
+command:
+  - python
+  - -m
+  - uvicorn
+  - app.main:app
+env:
+  - name: SMARTPAGE_BACKEND_TIMEZONE
+    value: "Europe/Amsterdam"
+  - name: DATABRICKS_SYNC_ENABLED
+    value: "true"
+  - name: DATABRICKS_SERVER_HOSTNAME
+    valueFrom: databricks-hostname
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: DATABRICKS_ACCESS_TOKEN
+    valueFrom: secret
+  - name: DATABRICKS_CATALOG
+    valueFrom: databricks-catalog
+  - name: DATABRICKS_SCHEMA
+    valueFrom: databricks-schema
+  - name: DATABRICKS_CREATE_NAMESPACE
+    value: "false"
+  - name: DATABRICKS_INSERT_CHUNK_SIZE
+    value: "1000"
+  - name: SYNC_POLL_SECONDS
+    value: "10"
+  - name: SMARTPAGE_SYNC_LOCK_TABLE
+    value: "smartpage_sync_locks"
+  - name: SMARTPAGE_SYNC_LOCK_TTL_SECONDS
+    value: "60"
+  - name: SMARTPAGE_SYNC_MAX_JOBS_PER_TICK
+    value: "3"
+  - name: SMARTPAGE_STATE_SYNC_ENABLED
+    value: "true"
+  - name: SMARTPAGE_FORCE_STATE_RESTORE_ON_START
+    value: "true"
+  - name: SMARTPAGE_STATE_TABLE
+    value: "smartpage_app_state"
+  - name: SMARTPAGE_LIVE_CHANGES_TABLE
+    value: "smartpage_app_state_changes"
+  - name: SMARTPAGE_STATE_PULL_SECONDS
+    value: "5"
+  - name: SMARTPAGE_STATE_PUSH_SECONDS
+    value: "20"
+  - name: SMARTPAGE_STATE_FLUSH_DELAY_SECONDS
+    value: "1"
+  - name: SMARTPAGE_STATE_RETENTION_DAYS
+    value: "14"
+  - name: SMARTPAGE_STATE_CLEANUP_SECONDS
+    value: "3600"
+  - name: SMARTPAGE_STATE_CHUNK_SIZE
+    value: "700000"
+  - name: SMARTPAGE_CATALOG_IMPORT_ENABLED
+    value: "true"
+  - name: SMARTPAGE_AI_ENABLED
+    value: "true"
+  - name: OPENAI_API_KEY
+    valueFrom: secret
+  - name: SMARTPAGE_AI_BASE_URL
+    valueFrom: ai-base-url
+  - name: SMARTPAGE_AI_API_STYLE
+    value: "chat_completions"
+  - name: SMARTPAGE_AI_MODEL
+    valueFrom: ai-model
+  - name: SMARTPAGE_AI_MAX_TOKENS
+    value: "5000"
+  - name: SMARTPAGE_EMAIL_ENABLED
+    value: "true"
+  - name: SMARTPAGE_EMAIL_PROVIDER
+    value: "databricks_outbox"
+  - name: SMARTPAGE_EMAIL_OUTBOX_TABLE
+    value: "smartpage_email_outbox"
+  - name: SMARTPAGE_SMTP_FROM_EMAIL
+    valueFrom: email-from-address
+  - name: SMARTPAGE_SMTP_FROM_NAME
+    value: "SmartPage Automation"
+  - name: SMARTPAGE_SMTP_TIMEOUT_SECONDS
+    value: "30"
+  - name: SMARTPAGE_ACCESS_GROUP_NAME
+    valueFrom: access-group-name
